@@ -53,8 +53,24 @@ async function launch(entryFile, { language = "en", monitors = [], env = {} } = 
 	});
 	let stderr = "";
 	child.stderr.on("data", (d) => (stderr += d));
-	await waitFor(() => connection, "plugin connects");
-	assert.deepEqual(received[0], { event: "registerPlugin", uuid: "TESTUUID" });
+	const exited = new Promise((resolve) => child.once("exit", resolve));
+	const stop = async () => {
+		// Cut every connection and kill the process for sure, then wait: a leftover process or socket
+		// would keep the test run from ending.
+		for (const client of server.clients) client.terminate();
+		if (child.exitCode === null && child.signalCode === null) {
+			child.kill("SIGKILL");
+			await exited;
+		}
+		await new Promise((resolve) => server.close(resolve));
+	};
+	try {
+		await waitFor(() => received.length > 0, "plugin registers");
+		assert.deepEqual(received[0], { event: "registerPlugin", uuid: "TESTUUID" });
+	} catch (error) {
+		await stop(); // never leave the plugin process behind
+		throw error;
+	}
 
 	const send = (action, event, context, payload = {}, controller = "Keypad") =>
 		connection.send(JSON.stringify({ action, event, context, device: "dev1", payload: { controller, coordinates: { column: 0, row: 0 }, settings: {}, ...payload } }));
@@ -74,10 +90,7 @@ async function launch(entryFile, { language = "en", monitors = [], env = {} } = 
 				.split("\n")
 				.filter(Boolean)
 				.map((line) => JSON.parse(line)),
-		stop: () => {
-			child.kill();
-			server.close();
-		},
+		stop,
 	};
 }
 
@@ -177,7 +190,7 @@ async function exercisePlugin(entryFile) {
 			monitors: MONITORS.map(({ id, label, device }) => ({ id, label, device })),
 		});
 	} finally {
-		app.stop();
+		await app.stop();
 	}
 	assert.doesNotMatch(app.stderr(), /Error/, app.stderr());
 }
@@ -206,7 +219,7 @@ for (const [language, notSetUp] of [
 			assert.equal(reply.payload.error.code, "unsupported");
 			assert.deepEqual(reply.payload.monitors, []);
 		} finally {
-			app.stop();
+			await app.stop();
 		}
 	});
 }
