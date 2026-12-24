@@ -1,0 +1,9 @@
+node_modules/
+dist/
+logs/
+# Build results inside the plugin folder (created by `npm run build`)
+*.sdPlugin/bin/
+*.sdPlugin/node_modules/
+*.sdPlugin/logs/
+*.sdPlugin/LICENSE
+*.sdPlugin/ui/locales.js
