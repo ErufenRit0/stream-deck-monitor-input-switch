@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build and test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install browser for the settings panel test
+        if: runner.os == 'Linux'
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Windows smoke test (koffi loads, Windows calls work)
+        # Runners have no real monitor: "No monitor found" is a good result, an error is not.
+        if: runner.os == 'Windows'
+        run: node scripts/diagnose.mjs
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: plugin
+          path: dist/*.streamDeckPlugin
+          if-no-files-found: error

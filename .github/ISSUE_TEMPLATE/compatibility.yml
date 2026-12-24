@@ -1,0 +1,33 @@
+name: Monitor compatibility report
+description: Tell us which monitor works (or not), and which input values it uses.
+labels: [compatibility, needs-triage]
+body:
+  - type: input
+    id: monitor
+    attributes:
+      label: Monitor model
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Does switching work?
+      options:
+        - Yes, with the standard values
+        - Yes, but with other values (describe below)
+        - No
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: Diagnostic output
+      description: "Output of `npm run diagnose`, ideally once per input the monitor shows. This tells us which value belongs to which input."
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Connection (direct, dock, KVM), special settings in the monitor menu, ...

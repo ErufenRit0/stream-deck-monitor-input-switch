@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Input Dial</title>
+	<link rel="stylesheet" href="pi.css">
+</head>
+<body data-kind="dial">
+	<div class="row">
+		<label for="monitor" data-i18n="PI.Monitor">Monitor</label>
+		<div class="field">
+			<div class="inline">
+				<select id="monitor"></select>
+				<button id="refresh" type="button" data-i18n="PI.Refresh">Refresh</button>
+			</div>
+			<div id="monitor-message" class="error" hidden></div>
+		</div>
+	</div>
+	<div class="row">
+		<span class="label" data-i18n="PI.Inputs">Inputs</span>
+		<div class="field">
+			<div id="inputs" class="checks"></div>
+			<input id="inputs-custom" type="text" placeholder="19, 20">
+			<div class="hint" data-i18n="PI.OtherValuesHint">Other values (1&ndash;255), separated by commas.</div>
+		</div>
+	</div>
+	<div class="row">
+		<span class="label" data-i18n="PI.Behavior">Behavior</span>
+		<div class="field">
+			<label class="check"><input id="apply-on-rotate" type="checkbox"><span data-i18n="PI.ApplyOnRotate">Switch right after turning</span></label>
+			<div class="hint" data-i18n="PI.ApplyOnRotateHint">Off: turn to choose, push or tap the strip to switch.</div>
+		</div>
+	</div>
+	<p class="hint" data-i18n="PI.Hint">A monitor is only listed while it is connected to this PC and shows its picture. DDC/CI must be switched on in the monitor's own menu.</p>
+	<script src="locales.js"></script>
+	<script src="pi.js"></script>
+</body>
+</html>

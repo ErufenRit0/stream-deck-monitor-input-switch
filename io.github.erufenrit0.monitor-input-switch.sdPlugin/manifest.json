@@ -1,0 +1,67 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"UUID": "io.github.erufenrit0.monitor-input-switch",
+	"Name": "Monitor Input Switch",
+	"Version": "1.0.0.0",
+	"Author": "[Autor]",
+	"Description": "Switch a monitor's input (HDMI, DisplayPort, USB-C ...) with a key or a dial. Uses Windows' built-in DDC/CI support, no extra software needed.",
+	"Category": "Monitor Input Switch",
+	"CategoryIcon": "imgs/category",
+	"Icon": "imgs/plugin",
+	"CodePath": "bin/plugin.js",
+	"URL": "https://github.com/ErufenRit0/stream-deck-monitor-input-switch",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Nodejs": {
+		"Version": "24"
+	},
+	"Actions": [
+		{
+			"Name": "Switch Input",
+			"UUID": "io.github.erufenrit0.monitor-input-switch.switch",
+			"Icon": "imgs/actions/key/list",
+			"Tooltip": "Switches a monitor to a chosen input, or toggles between two inputs.",
+			"Controllers": [
+				"Keypad"
+			],
+			"PropertyInspectorPath": "ui/key.html",
+			"States": [
+				{
+					"Image": "imgs/actions/key/key"
+				}
+			]
+		},
+		{
+			"Name": "Input Dial",
+			"UUID": "io.github.erufenrit0.monitor-input-switch.dial",
+			"Icon": "imgs/actions/dial/list",
+			"Tooltip": "Turn to choose an input of a monitor, push to switch to it.",
+			"Controllers": [
+				"Encoder"
+			],
+			"PropertyInspectorPath": "ui/dial.html",
+			"Encoder": {
+				"layout": "$A1",
+				"Icon": "imgs/actions/dial/dial",
+				"TriggerDescription": {
+					"Rotate": "Choose input",
+					"Push": "Switch to the chosen input",
+					"Touch": "Switch to the chosen input"
+				}
+			},
+			"States": [
+				{
+					"Image": "imgs/actions/dial/dial"
+				}
+			]
+		}
+	]
+}

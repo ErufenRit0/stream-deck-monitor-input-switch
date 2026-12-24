@@ -1,0 +1,20 @@
+name: Dependency review
+
+# Looks at what a pull request changes in the dependencies: known vulnerabilities and licences.
+on:
+  pull_request:
+    paths: [package.json, package-lock.json]
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+          # The plugin is MIT; allow only licences that can be shipped with it.
+          allow-licenses: MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, 0BSD, MPL-2.0, BlueOak-1.0.0, Python-2.0, CC0-1.0

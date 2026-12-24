@@ -1,0 +1,28 @@
+# Labels for pull requests, by the files they touch (used by workflows/label-pull-requests.yml).
+windows-api:
+  - changed-files:
+      - any-glob-to-any-file: ["src/ddc/**"]
+actions:
+  - changed-files:
+      - any-glob-to-any-file: ["src/key-action.js", "src/dial-action.js", "src/dial-state.js", "src/settings.js", "src/inputs.js"]
+settings-panel:
+  - changed-files:
+      - any-glob-to-any-file: ["**/ui/**"]
+translations:
+  - changed-files:
+      - any-glob-to-any-file: ["**/en.json", "**/de.json", "README.de.md"]
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ["*.md", "icon-source/**"]
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file: ["package.json", "package-lock.json"]
+ci:
+  - changed-files:
+      - any-glob-to-any-file: [".github/**"]
+build:
+  - changed-files:
+      - any-glob-to-any-file: ["scripts/**", "**/manifest.json"]
+tests:
+  - changed-files:
+      - any-glob-to-any-file: ["test/**"]

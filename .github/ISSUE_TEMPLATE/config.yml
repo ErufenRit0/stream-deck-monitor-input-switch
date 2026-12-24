@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Troubleshooting guide
+    url: https://github.com/ErufenRit0/stream-deck-monitor-input-switch#troubleshooting
+    about: Run the diagnostic first; it answers most questions about monitors that are not found.

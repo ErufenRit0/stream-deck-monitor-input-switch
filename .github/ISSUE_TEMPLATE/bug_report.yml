@@ -1,0 +1,39 @@
+name: Bug report
+description: Something does not work as described.
+labels: [bug, needs-triage]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: Diagnostic output
+      description: "Run `npm install` and `npm run diagnose` in the source folder (Windows) and paste the result. See the README, section Troubleshooting."
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: monitor
+    attributes:
+      label: Monitor model(s) and connection
+      description: "For example: Brand Model, connected by DisplayPort directly / through a dock / through a KVM switch."
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Plugin version, Stream Deck software version, Windows version, Stream Deck model.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Plugin log (optional)
+      description: "File in the plugin folder, `logs`. Please remove anything private."
+      render: text
