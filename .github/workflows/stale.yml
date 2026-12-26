@@ -13,7 +13,7 @@ jobs:
   stale:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/stale@v9
+      - uses: actions/stale@v11
         with:
           # Only things that wait for the reporter; a plain open issue or pull request is never closed automatically.
           only-labels: needs-info
