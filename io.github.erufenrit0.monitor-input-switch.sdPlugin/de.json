@@ -1,0 +1,56 @@
+{
+	"Description": "Schalte den Eingang eines Monitors (HDMI, DisplayPort, USB-C ...) per Taste oder Drehregler um. Nutzt die in Windows eingebaute DDC/CI-Unterstützung, keine Zusatzsoftware nötig.",
+	"Category": "Monitor-Eingang umschalten",
+	"Name": "Monitor-Eingang umschalten",
+	"io.github.erufenrit0.monitor-input-switch.switch": {
+		"Name": "Eingang umschalten",
+		"Tooltip": "Schaltet einen Monitor auf einen gewählten Eingang um oder wechselt zwischen zwei Eingängen."
+	},
+	"io.github.erufenrit0.monitor-input-switch.dial": {
+		"Name": "Eingangs-Drehregler",
+		"Tooltip": "Drehen wählt einen Eingang des Monitors, Drücken schaltet darauf um.",
+		"Encoder": {
+			"TriggerDescription": {
+				"Rotate": "Eingang wählen",
+				"Push": "Auf gewählten Eingang umschalten",
+				"Touch": "Auf gewählten Eingang umschalten"
+			}
+		}
+	},
+	"Localization": {
+		"Strip": {
+			"Title": "Monitor",
+			"NotSetUp": "Erst einrichten",
+			"NotFound": "Nicht gefunden",
+			"Failed": "Fehlgeschlagen"
+		},
+		"PI": {
+			"Monitor": "Monitor",
+			"Refresh": "Aktualisieren",
+			"Loading": "Suche Monitore …",
+			"ChooseMonitor": "Monitor wählen …",
+			"NotListed": "(gerade nicht gefunden)",
+			"NoMonitors": "Kein Monitor gefunden. Ist DDC/CI im Monitormenü eingeschaltet?",
+			"Error": {
+				"unsupported": "Dieses Plugin funktioniert nur unter Windows.",
+				"unavailable": "Die Windows-Monitorschnittstelle konnte nicht geladen werden. Siehe Plugin-Protokoll.",
+				"failed": "Die Monitore konnten nicht aufgelistet werden. Siehe Plugin-Protokoll.",
+				"not-found": "Monitor nicht gefunden."
+			},
+			"Action": "Aktion",
+			"ModeSet": "Auf einen Eingang umschalten",
+			"ModeToggle": "Zwischen zwei Eingängen wechseln",
+			"Input": "Eingang",
+			"InputA": "Eingang A",
+			"InputB": "Eingang B",
+			"ChooseInput": "Eingang wählen …",
+			"Custom": "Anderer Wert …",
+			"Inputs": "Eingänge",
+			"OtherValuesHint": "Weitere Werte (1–255), durch Komma getrennt.",
+			"Behavior": "Verhalten",
+			"ApplyOnRotate": "Direkt nach dem Drehen umschalten",
+			"ApplyOnRotateHint": "Aus: drehen zum Auswählen, drücken oder die Leiste antippen zum Umschalten.",
+			"Hint": "Ein Monitor wird nur aufgelistet, solange er an diesen PC angeschlossen ist und dessen Bild zeigt. DDC/CI muss im Menü des Monitors eingeschaltet sein."
+		}
+	}
+}

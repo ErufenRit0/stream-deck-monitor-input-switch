@@ -1,0 +1,27 @@
+name: Close issues that wait for an answer
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v9
+        with:
+          # Only things that wait for the reporter; a plain open issue or pull request is never closed automatically.
+          only-labels: needs-info
+          days-before-stale: 21
+          days-before-close: 14
+          stale-issue-label: stale
+          stale-pr-label: stale
+          stale-issue-message: "This issue is waiting for more information. It will be closed in 14 days without an answer. Reply to keep it open."
+          close-issue-message: "Closed because the requested information did not arrive. Feel free to reopen with the details."
+          stale-pr-message: "This pull request is waiting for changes. It will be closed in 14 days without an update."
+          close-pr-message: "Closed because of no update. Feel free to reopen."

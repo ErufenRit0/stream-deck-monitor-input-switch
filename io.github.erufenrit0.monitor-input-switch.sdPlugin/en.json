@@ -1,0 +1,38 @@
+{
+	"Localization": {
+		"Strip": {
+			"Title": "Monitor",
+			"NotSetUp": "Set up first",
+			"NotFound": "Not found",
+			"Failed": "Failed"
+		},
+		"PI": {
+			"Monitor": "Monitor",
+			"Refresh": "Refresh",
+			"Loading": "Looking for monitors…",
+			"ChooseMonitor": "Choose a monitor…",
+			"NotListed": "(not found right now)",
+			"NoMonitors": "No monitor found. Is DDC/CI switched on in the monitor menu?",
+			"Error": {
+				"unsupported": "This plugin only works on Windows.",
+				"unavailable": "The Windows monitor interface could not be loaded. See the plugin log.",
+				"failed": "Monitors could not be listed. See the plugin log.",
+				"not-found": "Monitor not found."
+			},
+			"Action": "Action",
+			"ModeSet": "Switch to one input",
+			"ModeToggle": "Toggle between two inputs",
+			"Input": "Input",
+			"InputA": "Input A",
+			"InputB": "Input B",
+			"ChooseInput": "Choose an input…",
+			"Custom": "Other value…",
+			"Inputs": "Inputs",
+			"OtherValuesHint": "Other values (1–255), separated by commas.",
+			"Behavior": "Behavior",
+			"ApplyOnRotate": "Switch right after turning",
+			"ApplyOnRotateHint": "Off: turn to choose, push or tap the strip to switch.",
+			"Hint": "A monitor is only listed while it is connected to this PC and shows its picture. DDC/CI must be switched on in the monitor's own menu."
+		}
+	}
+}

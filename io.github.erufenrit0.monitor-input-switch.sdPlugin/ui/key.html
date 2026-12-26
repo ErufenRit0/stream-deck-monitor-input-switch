@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Switch Input</title>
+	<link rel="stylesheet" href="pi.css">
+</head>
+<body data-kind="key">
+	<div class="row">
+		<label for="monitor" data-i18n="PI.Monitor">Monitor</label>
+		<div class="field">
+			<div class="inline">
+				<select id="monitor"></select>
+				<button id="refresh" type="button" data-i18n="PI.Refresh">Refresh</button>
+			</div>
+			<div id="monitor-message" class="error" hidden></div>
+		</div>
+	</div>
+	<div class="row">
+		<label for="mode" data-i18n="PI.Action">Action</label>
+		<div class="field">
+			<select id="mode">
+				<option value="set" data-i18n="PI.ModeSet">Switch to one input</option>
+				<option value="toggle" data-i18n="PI.ModeToggle">Toggle between two inputs</option>
+			</select>
+		</div>
+	</div>
+	<div class="row">
+		<label id="label-input" for="input" data-i18n="PI.Input">Input</label>
+		<div class="field">
+			<select id="input"></select>
+			<input id="input-custom" type="number" min="1" max="255" step="1" hidden>
+		</div>
+	</div>
+	<div class="row" id="row-input-b" hidden>
+		<label for="input-b" data-i18n="PI.InputB">Input B</label>
+		<div class="field">
+			<select id="input-b"></select>
+			<input id="input-b-custom" type="number" min="1" max="255" step="1" hidden>
+		</div>
+	</div>
+	<p class="hint" data-i18n="PI.Hint">A monitor is only listed while it is connected to this PC and shows its picture. DDC/CI must be switched on in the monitor's own menu.</p>
+	<script src="locales.js"></script>
+	<script src="pi.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+name: Triage issues
+
+# First assessment of new issues. It only reads the issue text (never runs it) and adds labels and one comment.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const body = issue.body ?? "";
+            const labels = new Set(issue.labels.map((l) => l.name));
+            const hints = [];
+
+            const diagnostic = (body.split(/### Diagnostic output\s*/i)[1] ?? "").split(/\n###/)[0].trim();
+            const isBug = labels.has("bug") || labels.has("compatibility");
+            const missing = diagnostic === "" || diagnostic === "_No response_";
+
+            if (isBug && missing) {
+              labels.add("needs-info");
+              hints.push("The diagnostic output is missing. Please run `npm install` and `npm run diagnose` (see the README, section Troubleshooting) and paste the result.");
+            }
+            if (/No monitor found/i.test(diagnostic)) {
+              labels.add("ddc-ci");
+              hints.push("\"No monitor found\" usually means DDC/CI is switched off in the monitor's own menu, or the monitor is connected through a dock, adapter or KVM switch that blocks DDC/CI. Please check the monitor menu first.");
+            }
+            if (/not readable/i.test(diagnostic)) {
+              labels.add("ddc-ci");
+              hints.push("\"not readable\" means Windows sees the monitor, but it does not answer the input query. That is often a monitor setting (DDC/CI off) or a monitor that does not support reading the input.");
+            }
+            if (/Failed \(unavailable\)/i.test(diagnostic)) {
+              labels.add("bug");
+              hints.push("\"unavailable\" means the Windows interface library could not be loaded. Please also tell us your Windows version and whether the system is 64-bit x64 or ARM.");
+            }
+
+            await github.rest.issues.addLabels({ ...context.repo, issue_number: issue.number, labels: [...labels] });
+            if (hints.length > 0) {
+              const text = ["Thanks for the report! A few automatic hints:", "", ...hints.map((h) => `- ${h}`), "", "_This is an automatic first assessment. A maintainer will take a look._"].join("\n");
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: text });
+            }

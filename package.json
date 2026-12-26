@@ -1,0 +1,27 @@
+{
+  "name": "stream-deck-monitor-input-switch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stream Deck plugin: switch a monitor's input source (HDMI, DisplayPort, USB-C ...) with a key or a dial, using Windows' built-in DDC/CI support.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=60000 \"test/*.test.js\"",
+    "build": "node scripts/build.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "diagnose": "node scripts/diagnose.mjs"
+  },
+  "dependencies": {
+    "@elgato/streamdeck": "3.0.8",
+    "koffi": "2.16.4",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "@elgato/cli": "1.10.7",
+    "@resvg/resvg-js": "2.6.2",
+    "esbuild": "0.28.2"
+  }
+}
